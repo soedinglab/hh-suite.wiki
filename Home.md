@@ -26,6 +26,7 @@ the slow HMM-HMM comparison from tens of millions to a few thousands.
 
 - Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger S J, and Söding J (2019)
 HH-suite3 for fast remote homology detection and deep protein annotation, *bioRxiv*, 560029. [doi: 10.1101/560029](https://doi.org/10.1101/560029)
+
 - Mirdita M, von den Driesch L, Galiez C, Martin M J, Söding J, and Steinegger M (2016)
 Uniclust databases of clustered and deeply annotated protein sequences and alignments, *Nucleic Acids Res.*, **45**, D170–D176. [doi: 10.1093/nar/gkw1081](https://doi.org/10.1093/nar/gkw1081)
 
