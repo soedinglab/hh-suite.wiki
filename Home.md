@@ -1493,7 +1493,11 @@ Memory Realign = Query_length * max_db_seq_length * (num_threads+1) * 8 byte
 
 But the amount of memory for realignment can be limited using the
 `-maxmem <GB>` option, which will cause the realignment to skip the
-longest sequences. Under Linux, you can check your memory limit settings
+longest sequences.
+
+Make sure to enable the memory overcommitment on your machine. On Linux either add `vm.overcommit_memory=1` to `/etc/sysctl.conf` and then reboot or run the command `sysctl vm.overcommit_memory=1`.
+
+Under Linux, you can check your memory limit settings
 using `ulimit -a`. Make sure you have at least 4GB per thread. Try
 
 ```
