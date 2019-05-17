@@ -212,6 +212,12 @@ The HH-suite source code for most Linux distributions and macOS, and its utility
 https://github.com/soedinglab/hh-suite
 ```
 
+In addition you have to install the Protein Data Bank parser for Python3 which can be found at:
+
+```
+https://github.com/soedinglab/pdbx
+```
+
 Databases can be downloaded at:
 
 ``` 
