@@ -71,6 +71,7 @@ Table of Contents
       * [What does the maximum accuracy alignment algorithm do?](#what-does-the-maximum-accuracy-alignment-algorithm-do)
       * [How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated)
       * [Do HHsearch and HHblits work fine with multi-domain sequences?](#do-hhsearch-and-hhblits-work-fine-with-multi-domain-sequences)
+      * [How do I best build HMMs for integral membrane proteins?](#how-do-I-best-build-HMMs-for-integral-membrane-proteins)
       * [How do I reconcile overlapping and conflicting domain predictions?](#how-do-i-reconcile-overlapping-and-conflicting-domain-predictions)
       * [How can I build a phylogenetic tree for HMMs?](#how-can-i-build-a-phylogenetic-tree-for-hmms)
       * [Can I weight some residues more than others during the HMM-HMM alignment?](#can-i-weight-some-residues-more-than-others-during-the-hmm-hmm-alignment)
@@ -1279,7 +1280,7 @@ to cut the query sequence into smaller parts on the basis of the
 identified structural domains. Pfam or CDD are - in our opinion - less
 suitable to determine domain boundaries.
 
-##How do I best build HMMs for integral membrane proteins?
+## How do I best build HMMs for integral membrane proteins?
 Despite the biased amino acid composition in their
 integral membrane helices, membrane proteins behave very well in HMM-HMM
 comparisons. In many benchmark tests and evolutionary studies we have
