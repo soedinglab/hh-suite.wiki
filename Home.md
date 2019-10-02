@@ -111,7 +111,7 @@ Table of Contents
       * [reformat.pl – reformat one or many alignments](#reformatpl--reformat-one-or-many-alignments)
       * [addss.pl – add predicted secondary structure to an MSA or HMM](#addsspl--add-predicted-secondary-structure-to-an-msa-or-hmm)
       * [hhmakemodel.pl and hhmakemodel.py – generate MSAs or coarse 3D models from HHsearch results file](#hhmakemodelpl-and-hhmakemodelpy--generate-msas-or-coarse-3d-models-from-hhsearch-results-file)
-      * [hhsuitedb.pl – Build an HHsuite database](#hhsuitedbpl--build-an-hhsuite-database)
+      * [hhsuitedb.py – Build an HHsuite database](#hhsuitedbpl--build-an-hhsuite-database)
       * [splitfasta.pl – Split multi-sequence FASTA file into single-sequence files](#splitfastapl--split-multi-sequence-fasta-file-into-single-sequence-files)
       * [renumberpdb.pl – Renumber indices in PDB file to match input sequence indices](#renumberpdbpl--renumber-indices-in-pdb-file-to-match-input-sequence-indices)
       * [cif2fasta.py – Create a fasta file from cif files](#cif2fastapy--create-a-fasta-file-from-cif-files)
@@ -2759,7 +2759,7 @@ the PIR alignment output in
                         least residues according to the specified ratio).
       -c                convert non-canonical residues (default = True)
 
-## hhsuitedb.pl – Build an HHsuite database 
+## hhsuitedb.py – Build an HHsuite database 
 
 Builds HHsuite database from a3m formatted MSAs and/or from HMMs (-o).
 MSAs and HMMs can also be added (-a) to or removed (-r) from an existing
