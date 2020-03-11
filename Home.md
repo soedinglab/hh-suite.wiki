@@ -856,7 +856,8 @@ ffindex_from_fasta -s <db>_fas.ff{data,index} <db.fas>
 Now, to build an MSA with HHblits for each sequence in `<db>_fas.ff{data,index}`, run  
 
 ```
-mpirun -np <number_threads> hhblits_mpi -i <db>_fas -d <path_to/uniclust30> -oa3m <db>_a3m_wo_ss -n 2 -cpu 1 -v 0
+mpirun -np <number_threads> \
+  hhblits_mpi -i <db>_fas -d <path_to/uniclust30> -oa3m <db>_a3m_wo_ss -n 2 -cpu 1 -v 0
 ```
 
 The MSAs are written to the ffindex `<db>_a3m_wo_ss.ff{data,index}`. To
@@ -887,7 +888,8 @@ Now you can use `hhconsensus` to add a consensus sequence and do the format conv
 
 ```
 OMP_NUM_THREADS=1 mpirun -np <number_threads> ffindex_apply_mpi <db>_msa.ff{data,index} \
-    -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata -- hhconsensus -M 50 -maxres 65535 -i stdin -oa3m stdout -v 0
+  -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata \
+    -- hhconsensus -M 50 -maxres 65535 -i stdin -oa3m stdout -v 0
 rm <db>_msa.ff{data,index}
 ```
 
@@ -900,7 +902,7 @@ secondary structure annotation to all MSAs:
 
 ```
 mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m_wo_ss.ff{data,index} \
-    -i <db>_a3m.ffindex -d <db>_a3m.ffdata -- addss.pl -v 0 stdin stdout
+  -i <db>_a3m.ffindex -d <db>_a3m.ffdata -- addss.pl -v 0 stdin stdout
 rm <db>_a3m_wo_ss.ff{data,index}
 ```
 
@@ -909,7 +911,7 @@ rm <db>_a3m_wo_ss.ff{data,index}
 We also need to generate an HHM model for each MSA:
 ```
 mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m.ff{data,index} \\
-    -i <db>_hhm.ffindex -d <db>_hhm.ffdata -- hhmake -i stdin -o stdout -v 0
+  -i <db>_hhm.ffindex -d <db>_hhm.ffdata -- hhmake -i stdin -o stdout -v 0
 ```
 
 ### Computing context states for prefiltering
