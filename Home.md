@@ -842,8 +842,12 @@ every sequence in the set.
 
 🗒 The following calls assume you have compiled the HH-suite with MPI support. You can substitute `hhblits_mpi` with `hhblits_omp`, `ffindex_apply_mpi` with `ffindex_apply` and `cstranslate_mpi` with `cstranslate -f` to use the OpenMP (single compute node) parallelization instead.
 
-First of all we split the concatenated fasta file to an ffindex with
-`ffindex_from_fasta`.
+### 1. Creating a database of HHblits compatible MSAs
+
+#### Starting with sequences
+
+First of all we convert the input FASTA file to a FFindex database with
+`ffindex_from_fasta`:
 
 ```
 ffindex_from_fasta -s <db>_fas.ff{data,index} <db.fas> 
@@ -869,23 +873,48 @@ relationship to the query. The reason is that any similarities that are
 higher than the similarities among the sequences in the query and
 database MSAs cannot be resolved.
 
+#### Starting with MSAs
+If you already have MSAs in aligned FASTA format, place all of them first in a single folder
+that does not contain any other files to create a single FFindex database:
+
+```
+cd msa/
+ffindex_build -s ../<db>_msa.ff{data,index} .
+cd ..
+```
+
+Now you can use `hhconsensus` to add a consensus sequence and do the format conversion to the more space efficient A3M format:
+
+```
+OMP_NUM_THREADS=1 mpirun -np <number_threads> ffindex_apply_mpi <db>_msa.ff{data,index} \
+    -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata -- hhconsensus -M 50 -maxres 65535 -i stdin -oa3m stdout -v 0
+rm <db>_msa.ff{data,index}
+```
+
+### Annotationg secondary structure information (optional)
+
 Now, add PSIPRED-predicted secondary structure and if possible DSSP
 secondary structure annotation to all MSAs:
 
-❗️ While secondary structure scoring does improve homology detection a bit, this step is extremely time consuming and currently hard to set up due to hardcoded old versions of tools. We recommend to skip this step. Rename <db>_a3m_wo_ss.ff{data,index} to <db>_a3m.ff{data,index} instead.
+❗️ While secondary structure scoring does improve homology detection a bit, this step is extremely time consuming and currently hard to set up due to hardcoded old versions of tools. We recommend to skip this step. Rename <db>_a3m_wo_ss.ff{data,index} to <db>_a3m.ff{data,index} instead to proceed with the next step.
 
 ```
 mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m_wo_ss.ff{data,index} \
     -i <db>_a3m.ffindex -d <db>_a3m.ffdata -- addss.pl -v 0 stdin stdout
-rm <db>_a3m_wo_ss_a3m.ff{data,index}
+rm <db>_a3m_wo_ss.ff{data,index}
 ```
+
+### Computing hidden markov models
+
 We also need to generate an HHM model for each MSA:
 ```
 mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m.ff{data,index} \\
     -i <db>_hhm.ffindex -d <db>_hhm.ffdata -- hhmake -i stdin -o stdout -v 0
 ```
 
-In order to build the ffindex containing the column state sequences for
+### Computing context states for prefiltering
+
+In order to build the FFindex database containing the column state sequences for
 prefiltering for each a3m we run:
 
 ```
@@ -896,12 +925,14 @@ mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -I a3m -i <db>_a3m -o <d
 
 ❗️ Before version 3.2 you would need to specify the `-b` parameter to `cstranslate` to produce a HHblits3 compatible database, without it you would produce a database that could be still post-processed to be readable by HHblits2.x. We have since dropped support for HHblits2.x and the `-b` parameter.
 
+### Putting everything together
+
 Next we want to reorder the entries in the `hmm` and `a3m` databases. For this purpose we
 sort the files in the data files according to the number of columns in
 the MSAs (i.e. the sequence length of the consensus sequence). The number of columns can be retrieved in the third row of `<db>_cs219.ffindex`.
 
 ```
-sort -k3 -n <db>_cs219.ffindex | cut -f1 > sorting.dat
+sort -k3 -n -r <db>_cs219.ffindex | cut -f1 > sorting.dat
     
 ffindex_order sorting.dat <db>_hhm.ff{data,index} <db>_hhm_ordered.ff{data,index}
 mv <db>_hhm_ordered.ffindex <db>_hhm.ffindex
