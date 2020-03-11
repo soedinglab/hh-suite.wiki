@@ -836,7 +836,7 @@ java -jar ~/bioinfo/alnedit.jar query.fil.fas .
 It is possible to build custom HH-suite databases using the same tools we
 use to build the standard HH-suite databases (except Uniclust30). An
 example application is to search for homologs among all proteins of an
-organism. To build your own HHsuite database from a set of sequences,
+organism. To build your own HH-suite database from a set of sequences,
 you first need to generate an MSA with predicted secondary structure for
 every sequence in the set.
 
@@ -889,10 +889,12 @@ In order to build the ffindex containing the column state sequences for
 prefiltering for each a3m we run:
 
 ```
-mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -b -I a3m -i <db>_a3m -o <db>_cs219 
+mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -I a3m -i <db>_a3m -o <db>_cs219 
 ```
 
 ❗️ Be careful with the parameters. Leaving anything out, might result in a database that looks superficially correct, but will perform very badly.
+
+❗️ Before version 3.2 you would need to specify the `-b` parameter to `cstranslate` to produce a HHblits3 compatible database, without it you would produce a database that could be still post-processed to be readable by HHblits2.x. We have since dropped support for HHblits2.x and the `-b` parameter.
 
 Next we want to reorder the entries in the `hmm` and `a3m` databases. For this purpose we
 sort the files in the data files according to the number of columns in
