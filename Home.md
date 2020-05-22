@@ -823,11 +823,11 @@ reformat.pl -r query.fil.a3m query.fil.fas
 
 This alignment is now very easy to inspect for problematic regions in
 any viewer that allows to color the residues according to their
-physico-chemical properties. We can recommend [https://www.eb.tuebingen.mpg.de/?id=421](`alnedit`)
-or [https://www.jalview.org](`jalview`), for example:
+physico-chemical properties. We can recommend [`alnedit`](https://www.eb.tuebingen.mpg.de/?id=421)
+or [`jalview`](https://www.jalview.org), for example:
 
 ```
-java -jar ~/bioinfo/alnedit.jar query.fil.fas .
+java -jar alnedit.jar query.fil.fas .
 ```
 
 ## Building customized databases
