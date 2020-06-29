@@ -919,7 +919,7 @@ In order to build the FFindex database containing the column state sequences for
 prefiltering for each a3m we run:
 
 ```
-mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -I a3m -i <db>_a3m -o <db>_cs219 
+mpirun -np <number_threads> cstranslate_mpi -f -x 0.3 -c 4 -I a3m -i <db>_a3m -o <db>_cs219 
 ```
 
 ❗️ Be careful with the parameters. Leaving anything out, might result in a database that looks superficially correct, but will perform very badly.
