@@ -300,9 +300,9 @@ PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
 ```
 
 ### MPI support
-Since MPI is usually quite specific to the local cluster installation, the `_mpi` suffixed binaries have to be compiled from source. During the `cmake` invocation the build system will automatically check if MPI development files can be located and if found produce these binaries.
+Since MPI is usually specific to the local cluster installation, the `_mpi` suffixed binaries have to be compiled from source. During the `cmake` invocation the build system will automatically check if MPI development files can be located and if found produce these binaries.
 
-Generally you should refer to your local cluster admin team in how to load MPI development files for your local system. If you only want to use the `_mpi` suffixed binaries on a single node you can also try installing the development files as follows:
+Generally you should refer to your local cluster admin team to find out how to load MPI development files for your local system. If you only want to use the `_mpi` suffixed binaries on a single node you can also try installing the development files as follows:
 
 On Ubuntu/Debian run:
 ```
