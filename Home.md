@@ -274,7 +274,7 @@ cmake -DCMAKE_INSTALL_PREFIX="$INSTALL_BASE_DIR" ..
 
 The HH-suite binaries will then be placed in `/usr/local/hhsuite/bin`.
 
-The HH-suite Python and Perl scripts will read the `HHLIB` environment variable to
+Some old HH-suite Python and Perl scripts will try to read the `HHLIB` environment variable to
 locate HH-suite binaries and some required data files.
 
 Set the `HHLIB` environment variable to `${INSTALL_BASE_DIR}`, e.g, for bash use:
@@ -282,10 +282,11 @@ Set the `HHLIB` environment variable to `${INSTALL_BASE_DIR}`, e.g, for bash use
 ```
 export HHLIB="${INSTALL_BASE_DIR}"
 ```
+
 Put the location of your HH-suite binaries and scripts into your `PATH`:
 
 ```
-export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+export PATH="$PATH:${INSTALL_BASE_DIR}/bin:${INSTALL_BASE_DIR}/scripts"
 ```
 
 To avoid typing these commands every time you open a new shell, you may
@@ -297,6 +298,22 @@ shell is started:
 export HHLIB="/usr/local/hh-suite"
 PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
 ```
+
+### MPI support
+Since MPI is usually quite specific to the local cluster installation, the `_mpi` suffixed binaries have to be compiled from source. During the `cmake` invocation the build system will automatically check if MPI development files can be located and if found produce these binaries.
+
+Generally you should refer to your local cluster admin team in how to load MPI development files for your local system. If you only want to use the `_mpi` suffixed binaries on a single node you can also try installing the development files as follows:
+
+On Ubuntu/Debian run:
+```
+apt install mpi-default-bin mpi-default-dev
+```
+
+On macOS run:
+```
+brew install openmpi
+```
+
 ## HH-suite databases
 
 The following HH-suite databases, which can be searched by HHblits and HHsearch, can be downloaded at:
