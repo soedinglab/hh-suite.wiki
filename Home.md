@@ -53,6 +53,7 @@ Table of Contents
       * [Supported platforms and hardware requirements](#supported-platforms-and-hardware-requirements)
          * [Support for SSE2 instruction set](#support-for-sse2-instruction-set)
       * [Installation from source code](#installation-from-source-code)
+         * [MPI Support](#mpi-support)
       * [HH-suite databases](#hh-suite-databases)
       * [Running HHblits efficiently on a computer cluster](#running-hhblits-efficiently-on-a-computer-cluster)
    * [Brief tutorial to HHsuite tools](#brief-tutorial-to-hhsuite-tools)
