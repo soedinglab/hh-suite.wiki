@@ -297,7 +297,7 @@ shell is started:
 
 ```
 export HHLIB="/usr/local/hh-suite"
-PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
 ```
 
 ### MPI support
