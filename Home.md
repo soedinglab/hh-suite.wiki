@@ -2956,5 +2956,4 @@ Striped Smith-Waterman speeds database searches six times over other SIMD implem
 - Zhao M, Lee W P, Garrison E P, Marth G T (2013).
 SSW Library: An SIMD Smith-Waterman C/C++ Library for Use in Genomic Applications. *PLOS One* **8**, e82138. [doi: 10.1371/journal.pone.0082138](https://doi.org/10.1371/journal.pone.0082138)
 
-
 Good luck with your work!
