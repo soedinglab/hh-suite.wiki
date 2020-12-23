@@ -1,8 +1,6 @@
-# HH-suite3 for sensitive protein sequence searching based on HMM-HMM alignment
-## User Guide
+# HH-suite User Guide
 
-Table of Contents
-=================
+## Table of Contents
 
    * [Introduction](#introduction)
    * [Installation of the HHsuite and its databases](#installation-of-the-hhsuite-and-its-databases)
