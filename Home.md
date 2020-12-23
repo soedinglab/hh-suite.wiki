@@ -1,50 +1,6 @@
 # HH-suite3 for sensitive protein sequence searching based on HMM-HMM alignment
 ## User Guide
 
-The HH-suite is an open-source software package for sensitive protein
-sequence searching based on the pairwise alignment of hidden Markov
-models (HMMs). It contains HHsearch and HHblits among other
-programs and utilities. HHsearch takes as input a multiple sequence
-alignment (MSA) or profile HMM and searches a database of HMMs
-(e.g. PDB, Pfam, or InterPro) for homologous proteins. HHsearch is
-often used for protein structure prediction to detect homologous
-templates and to build highly accurate query-template pairwise
-alignments for homology modeling. In the CASP9 competition (2010), a
-fully automated version of HHpred based on HHsearch and HHblits was
-ranked best out of 81 servers in template-based structure prediction.
-HHblits can build high-quality MSAs starting from single sequences or
-from MSAs. It transforms these into a query HMM and iteratively searches
-through [Uniclust30](https://uniclust.mmseqs.com) database by adding significantly similar sequences
-from the previous search to the updated query HMM for the next search
-iteration. Compared to PSI-BLAST, HHblits is faster, up to twice as
-sensitive and produces more accurate alignments. HHblits uses the same
-HMM-HMM alignment algorithms as HHsearch, but it employs a fast
-prefilter that reduces the number of database HMMs for which to perform
-the slow HMM-HMM comparison from tens of millions to a few thousands.  
-
-**References:**
-
-- Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger S J, and Söding J (2019) HH-suite3 for fast remote homology detection and deep protein annotation, BMC Bioinformatics, 473. [doi: 10.1186/s12859-019-3019-7](https://doi.org/10.1186/s12859-019-3019-7)
-
-- Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger S J, and Söding J (2019)
-HH-suite3 for fast remote homology detection and deep protein annotation, *bioRxiv*, 560029. [doi: 10.1101/560029](https://doi.org/10.1101/560029)
-
-- Mirdita M, von den Driesch L, Galiez C, Martin M J, Söding J, and Steinegger M (2016)
-Uniclust databases of clustered and deeply annotated protein sequences and alignments, *Nucleic Acids Res.*, **45**, D170–D176. [doi: 10.1093/nar/gkw1081](https://doi.org/10.1093/nar/gkw1081)
-
-- Remmert M, Biegert A, Hauser A, and Söding J (2011)
-HHblits: Lightning-fast iterative protein sequence searching by HMM-HMM alignment.
-*Nat. Methods* **9**, 173-175. [doi: 10.1038/nmeth.1818](https://doi.org/10.1038/nmeth.1818)
-
-- Angermüller C, Biegert A, Söding J (2014)
-Discriminative modelling of context-specific amino acid substitution probabilities.
-*Bioinformatics* **28** (24), 3240-3247. [doi: 10.1093/bioinformatics/bts622](https://doi.org/10.1093/bioinformatics/bts622)
-
-- Söding J (2005) 
-Protein homology detection by HMM-HMM comparison.
-*Bioinformatics* **21**, 951-960. [doi: 10.1093/bioinformatics/bti125](https://doi.org/10.1093/bioinformatics/bti125)
-
-
 Table of Contents
 =================
 
@@ -120,6 +76,53 @@ Table of Contents
    * [License](#license)
    * [Contributors and Contact](#contributors-and-contact)
    * [Acknowledgments](#acknowledgments)
+
+<!--- TOC END -->
+
+# Summary
+
+The HH-suite is an open-source software package for sensitive protein
+sequence searching based on the pairwise alignment of hidden Markov
+models (HMMs). It contains HHsearch and HHblits among other
+programs and utilities. HHsearch takes as input a multiple sequence
+alignment (MSA) or profile HMM and searches a database of HMMs
+(e.g. PDB, Pfam, or InterPro) for homologous proteins. HHsearch is
+often used for protein structure prediction to detect homologous
+templates and to build highly accurate query-template pairwise
+alignments for homology modeling. In the CASP9 competition (2010), a
+fully automated version of HHpred based on HHsearch and HHblits was
+ranked best out of 81 servers in template-based structure prediction.
+HHblits can build high-quality MSAs starting from single sequences or
+from MSAs. It transforms these into a query HMM and iteratively searches
+through [Uniclust30](https://uniclust.mmseqs.com) database by adding significantly similar sequences
+from the previous search to the updated query HMM for the next search
+iteration. Compared to PSI-BLAST, HHblits is faster, up to twice as
+sensitive and produces more accurate alignments. HHblits uses the same
+HMM-HMM alignment algorithms as HHsearch, but it employs a fast
+prefilter that reduces the number of database HMMs for which to perform
+the slow HMM-HMM comparison from tens of millions to a few thousands.
+
+**References:**
+
+- Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger S J, and Söding J (2019) HH-suite3 for fast remote homology detection and deep protein annotation, BMC Bioinformatics, 473. [doi: 10.1186/s12859-019-3019-7](https://doi.org/10.1186/s12859-019-3019-7)
+
+- Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger S J, and Söding J (2019)
+HH-suite3 for fast remote homology detection and deep protein annotation, *bioRxiv*, 560029. [doi: 10.1101/560029](https://doi.org/10.1101/560029)
+
+- Mirdita M, von den Driesch L, Galiez C, Martin M J, Söding J, and Steinegger M (2016)
+Uniclust databases of clustered and deeply annotated protein sequences and alignments, *Nucleic Acids Res.*, **45**, D170–D176. [doi: 10.1093/nar/gkw1081](https://doi.org/10.1093/nar/gkw1081)
+
+- Remmert M, Biegert A, Hauser A, and Söding J (2011)
+HHblits: Lightning-fast iterative protein sequence searching by HMM-HMM alignment.
+*Nat. Methods* **9**, 173-175. [doi: 10.1038/nmeth.1818](https://doi.org/10.1038/nmeth.1818)
+
+- Angermüller C, Biegert A, Söding J (2014)
+Discriminative modelling of context-specific amino acid substitution probabilities.
+*Bioinformatics* **28** (24), 3240-3247. [doi: 10.1093/bioinformatics/bts622](https://doi.org/10.1093/bioinformatics/bts622)
+
+- Söding J (2005)
+Protein homology detection by HMM-HMM comparison.
+*Bioinformatics* **21**, 951-960. [doi: 10.1093/bioinformatics/bti125](https://doi.org/10.1093/bioinformatics/bti125)
 
 # Introduction
 
