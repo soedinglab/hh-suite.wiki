@@ -298,7 +298,7 @@ equivalent file in your home directory that is executed every time a
 shell is started:
 
 ```
-export HHLIB="/usr/local/hh-suite"
+export HHLIB="/usr/local/hhsuite"
 export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
 ```
 
