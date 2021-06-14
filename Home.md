@@ -272,6 +272,7 @@ where you want install HH-suite. For example, to install into `/usr/local/hhsuit
 ```
 INSTALL_BASE_DIR=/usr/local/hhsuite
 cmake -DCMAKE_INSTALL_PREFIX="$INSTALL_BASE_DIR" ..
+make install
 ```
 
 The HH-suite binaries will then be placed in `/usr/local/hhsuite/bin`.
