@@ -358,7 +358,7 @@ To get started, download the [Uniclust30](https://uniclust.mmseqs.com) database.
 ```
 cd ~/programs/hh  % change to HHsuite directory
 mkdir databases; cd databases
-wget http://wwwuer.gwdg.de/~compbiol/uniclust/2018_08/uniclust30_2018_08_hhsuite.tar.gz
+wget http://wwwuser.gwdg.de/~compbiol/uniclust/2018_08/uniclust30_2018_08_hhsuite.tar.gz
 tar xzvf uniclust30_2018_08_hhsuite.tar.gz
 ```
 
